@@ -1,0 +1,334 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Наргиз Токушева, бизнес- и лайф-коуч</title>
+<meta name="description" content="Бизнес- и лайф-коучинг для предпринимателей и руководителей: сложные решения, управление, приоритеты, работа и личная жизнь. Онлайн и офлайн.">
+<meta property="og:title" content="Наргиз Токушева, коуч ACC ICF">
+<meta property="og:description" content="Бизнес- и лайф-коучинг. Первая встреча 20–30 минут бесплатно.">
+<meta property="og:image" content="img/hero.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Caveat:wght@500;700&display=swap">
+<style>
+/* Личная страница в духе Erickson: Montserrat, рукописные пометки Caveat с мазком, петроль и коралл */
+:root {
+  --milk: #F2EEE7;
+  --paper: #FBF9F5;
+  --ink: #3E3B3A;
+  --soft: #6E6A68;
+  --line: #E3DDD3;
+  --olive: #073F52;
+  --olive-ink: #F2EEE7;
+  --coral: #E88755;
+  --yellow: #EBBE34;
+  --brush: rgba(235, 190, 52, .45);
+  --display: "Montserrat", "Segoe UI", system-ui, sans-serif;
+  --body: "Montserrat", "Segoe UI", system-ui, sans-serif;
+  --hand: "Caveat", "Segoe Print", cursive;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body { margin: 0; background: var(--milk); color: var(--ink); font-family: var(--body);
+  font-size: 16px; line-height: 1.7; -webkit-font-smoothing: antialiased; }
+img { max-width: 100%; display: block; width: 100%; height: auto; }
+a { color: inherit; }
+.wrap { max-width: 1120px; margin: 0 auto; padding-left: max(20px, env(safe-area-inset-left, 0px));
+  padding-right: max(20px, env(safe-area-inset-right, 0px)); }
+.hero, .about, .approach, .final { grid-template-columns: minmax(0, 1fr); }
+.hero > *, .about > *, .approach > *, .final > * { min-width: 0; }
+h1, h2, h3 { font-family: var(--display); font-weight: 600; line-height: 1.15; margin: 0; text-wrap: balance; color: var(--olive); letter-spacing: -0.015em; }
+h1 { font-size: clamp(34px, 6vw, 58px); letter-spacing: -0.025em; }
+h2 { font-size: clamp(26px, 4vw, 38px); }
+h3 { font-size: 19px; }
+p { margin: 0; }
+.eyebrow { font-size: 13px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--olive); }
+.lead { font-size: 19px; color: var(--soft); max-width: 34em; }
+.prose { display: grid; gap: 16px; max-width: 38em; }
+.prose p { color: var(--ink); }
+.btn { display: inline-flex; align-items: center; gap: 10px; background: var(--olive); color: var(--olive-ink);
+  text-decoration: none; font-weight: 600; font-size: 16px; padding: 16px 26px; border-radius: 999px;
+  transition: transform .15s ease, background .15s ease; }
+.btn:hover { background: #052F3D; transform: translateY(-1px); }
+.btn:focus-visible, a:focus-visible { outline: 3px solid var(--olive); outline-offset: 3px; }
+.btn svg { width: 20px; height: 20px; flex: none; }
+.note { font-size: 14px; color: var(--soft); }
+
+/* Шапка */
+.top { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding-block: 20px; }
+.brand { font-family: var(--display); font-weight: 600; font-size: 18px; color: var(--olive); text-decoration: none; }
+.brand span { display: block; font-family: var(--body); font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--soft); }
+.top a.wa { font-size: 14px; font-weight: 600; color: var(--olive); text-decoration: none; white-space: nowrap; }
+
+/* Первый экран */
+.hero { display: grid; gap: 32px; padding-block: 16px 64px; align-items: center; }
+.hero-text { display: grid; gap: 22px; }
+.hero-cta { display: grid; gap: 10px; justify-items: start; }
+.hero img { aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 30%; border-radius: 4px; width: 100%; }
+@media (min-width: 860px) {
+  .hero { grid-template-columns: 1.1fr .9fr; gap: 64px; padding-block: 40px 96px; }
+}
+
+section { padding-block: 64px; border-top: 1px solid var(--line); }
+.sec-head { display: grid; gap: 12px; margin-bottom: 32px; }
+
+/* Обо мне */
+.about { display: grid; gap: 36px; align-items: start; }
+.about img { aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 35%; border-radius: 4px; }
+.facts { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+.facts li { list-style: none; border: 1px solid var(--line); background: var(--paper); border-radius: 999px; padding: 6px 14px; font-size: 14px; font-weight: 500; }
+.facts { padding: 0; }
+.about img.family { aspect-ratio: 4 / 3; object-position: 50% 42%; max-width: 440px; }
+.todo { background: #FFF6D6; border: 1px dashed #C9A93C; color: #6A5413; padding: 12px 14px; border-radius: 6px; font-size: 15px; }
+@media (min-width: 860px) { .about { grid-template-columns: .8fr 1.2fr; gap: 64px; } }
+
+/* Подход */
+.approach { display: grid; gap: 36px; }
+.quote { font-family: var(--display); font-weight: 300; font-size: clamp(21px, 2.6vw, 26px); line-height: 1.4; color: var(--olive); max-width: 26em; }
+.checks { display: grid; gap: 10px; padding: 0; margin: 0; }
+.checks li { list-style: none; padding-left: 26px; position: relative; }
+.checks li::before { content: ""; position: absolute; left: 0; top: .72em; width: 12px; height: 1px; background: var(--olive); }
+.approach img { aspect-ratio: 4 / 5; object-fit: cover; border-radius: 4px; }
+@media (min-width: 860px) { .approach { grid-template-columns: 1.2fr .8fr; gap: 64px; align-items: start; } }
+
+/* Сильные стороны */
+.strengths { display: grid; gap: 1px; background: var(--line); border: 1px solid var(--line); }
+.strengths div { background: var(--milk); padding: 26px; display: grid; gap: 8px; }
+.strengths p { color: var(--soft); }
+@media (min-width: 700px) { .strengths { grid-template-columns: 1fr 1fr; } }
+
+/* Запросы */
+.topics { display: grid; gap: 0; padding: 0; margin: 0; max-width: 46em; }
+.topics li { list-style: none; padding: 16px 0; border-bottom: 1px solid var(--line); font-size: 18px; }
+.topics li:first-child { border-top: 1px solid var(--line); }
+
+/* Как проходит работа */
+.steps { display: grid; gap: 24px; padding: 0; margin: 0 0 40px; counter-reset: s; }
+.steps li { list-style: none; display: grid; align-content: start; grid-template-columns: 48px 1fr; gap: 4px 16px; counter-increment: s; }
+.steps li::before { content: counter(s); font-family: var(--hand); font-weight: 700; font-size: 44px; line-height: 1; color: var(--olive); grid-row: span 2; }
+.steps b { font-weight: 600; }
+.steps p { color: var(--soft); }
+@media (min-width: 860px) { .steps { grid-template-columns: repeat(4, 1fr); } .steps li { grid-template-columns: 1fr; } .steps li::before { grid-row: auto; margin-bottom: 8px; } }
+.rhythm { display: grid; gap: 12px; background: var(--paper); border: 1px solid var(--line); border-radius: 6px; padding: 24px; max-width: 46em; }
+
+/* Стоимость */
+.prices { display: grid; gap: 16px; }
+.price { background: var(--paper); border: 1px solid var(--line); border-radius: 6px; padding: 24px; display: grid; gap: 6px; align-content: start; }
+.price .sum { font-family: var(--display); font-weight: 600; font-size: 28px; color: var(--olive); line-height: 1.1; font-variant-numeric: tabular-nums; }
+.price .per { font-size: 14px; color: var(--soft); }
+.price.free { background: var(--olive); color: var(--olive-ink); border-color: var(--olive); }
+.price.free .sum { color: var(--olive-ink); }
+.price.free .per { color: #BFD3DA; }
+@media (min-width: 700px) { .prices { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 1000px) { .prices { grid-template-columns: repeat(4, 1fr); } }
+
+/* Финальный призыв */
+.final { display: grid; gap: 36px; align-items: center; }
+.final img { aspect-ratio: 4 / 5; object-fit: cover; border-radius: 4px; }
+.final-text { display: grid; gap: 20px; }
+.phone { font-size: 15px; color: var(--soft); }
+@media (min-width: 860px) { .final { grid-template-columns: 1fr 1fr; gap: 64px; } }
+
+/* Рукописные пометки с кисточным мазком, как в брендбуке Erickson */
+.hand { font-family: var(--hand); font-weight: 700; font-size: 30px; line-height: 1; color: var(--olive);
+  display: inline-block; justify-self: start; padding: 0 6px; margin-left: -6px;
+  background: linear-gradient(transparent 52%, var(--brush) 52%, var(--brush) 88%, transparent 88%); transform: rotate(-2deg); }
+.hand.coral { color: var(--coral); }
+.sign { font-family: var(--hand); font-weight: 700; font-size: 52px; line-height: 1; color: var(--coral); transform: rotate(-4deg); justify-self: start; margin-top: 8px; }
+
+/* Во что я верю */
+.values { display: grid; gap: 28px; grid-template-columns: minmax(0, 1fr); }
+.values > * { min-width: 0; }
+.values-head { display: grid; gap: 18px; align-content: start; }
+.values-lead { font-weight: 300; font-size: clamp(24px, 3.2vw, 34px); line-height: 1.3; color: var(--olive); max-width: 18em; }
+@media (min-width: 860px) { .values { grid-template-columns: .9fr 1.1fr; gap: 64px; } }
+
+/* Две ленты-волны из брендбука, одна на странице */
+
+footer { border-top: 1px solid var(--line); padding-block: 28px 40px; font-size: 14px; color: var(--soft); }
+</style>
+</head>
+<body>
+
+<header class="wrap top">
+  <a class="brand" href="#">Наргиз Токушева<span>Коуч ACC ICF</span></a>
+  <a class="wa" href="https://wa.me/77012278816?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%2C%20%D0%9D%D0%B0%D1%80%D0%B3%D0%B8%D0%B7!%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%BE%D0%B1%D1%81%D1%83%D0%B4%D0%B8%D1%82%D1%8C%20%D0%B7%D0%B0%D0%BF%D1%80%D0%BE%D1%81." target="_blank" rel="noopener">Написать в WhatsApp</a>
+</header>
+
+<main>
+  <div class="wrap hero">
+    <div class="hero-text">
+      <p class="eyebrow">Бизнес- и лайф-коучинг для предпринимателей и руководителей</p>
+      <h1>Когда хочется что-то изменить</h1>
+      <p class="lead">Если бы я отвечала за какую-то стихию, это было бы движение. Но движение во мне не рождается без интереса. И я знаю, как многим важно, чтобы в жизни был интерес и свобода идти за ним.</p>
+      <p class="lead">Это я и приношу в коучинг. Помогаю увидеть ситуацию с новой стороны, разобраться в сложном вопросе или выборе в любой сфере жизни, чтобы там началось движение, которого вы хотите.</p>
+      <div class="hero-cta">
+        <a class="btn" href="https://wa.me/77012278816?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%2C%20%D0%9D%D0%B0%D1%80%D0%B3%D0%B8%D0%B7!%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%BE%D0%B1%D1%81%D1%83%D0%B4%D0%B8%D1%82%D1%8C%20%D0%B7%D0%B0%D0%BF%D1%80%D0%BE%D1%81." target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.4.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg>
+          Обсудить запрос
+        </a>
+        <p class="note">Первая встреча 20–30 минут, бесплатно. Онлайн или офлайн.</p>
+      </div>
+    </div>
+    <img src="img/hero.jpg" alt="Наргиз Токушева" width="933" height="1400" fetchpriority="high">
+  </div>
+
+  <section id="values">
+    <div class="wrap values">
+      <div class="values-head">
+        <p class="hand">во что я верю</p>
+        <p class="values-lead">В своей работе я ценю честность, ответственность, интеллектуальную открытость и уважение к человеку.</p>
+      </div>
+      <div class="prose">
+        <p>Мне близок подход, в котором изменения начинаются с готовности задавать себе сложные вопросы, пересматривать привычные стратегии поведения и смотреть на ситуацию шире.</p>
+        <p>Я верю, что зрелость человека и лидера проявляется в готовности исследовать собственные мотивы, видеть последствия своих действий и брать ответственность за свой выбор.</p>
+        <p>В работе мне важно, чтобы человек рядом со мной мог мыслить свободно, сомневаться, исследовать и находить решения, которые действительно соответствуют самому человеку.</p>
+        <p>Я верю, что качество решений лидера определяет качество среды, которую он создаёт вокруг себя. Изменения в мышлении одного человека могут влиять на его решения, команду, бизнес и среду вокруг него. Именно поэтому мне интересна работа с предпринимателями и руководителями, людьми, чьи решения имеют влияние далеко за пределами их самих.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="wrap about">
+      <img src="img/about.jpg" alt="Наргиз Токушева на прогулке" width="933" height="1400" loading="lazy">
+      <div class="prose">
+        <p class="hand">давайте знакомиться</p>
+        <h2>Я Наргиз Токушева, бизнес- и лайф-коуч с квалификацией ACC ICF</h2>
+        <p>Мой профессиональный путь начался в аудите и финансах. Больше 10 лет я работала в аудите, в EY и Grant Thornton, получила международную квалификацию ACCA (сейчас у меня статус FCCA) и аудиторскую лицензию в Казахстане.</p>
+        <p>Потом 7 лет занималась предпринимательством: создавала и развивала собственный бизнес, управляла командами, вела финансовое планирование, выстраивала бизнес-процессы и стратегию развития.</p>
+        <p>Сегодня я операционный директор Erickson Central Asia, международного университета коучинга. Участвую в его развитии и дирижирую всеми процессами внутри.</p>
+        <p>Я профессиональный коуч Erickson (ECPC), у меня международная квалификация ACC ICF и больше 400 часов коучинговой практики. Продолжаю развиваться по стандартам ICF.</p>
+        <p>Опыт в аудите и бизнесе помогает мне понимать, в каком контексте живёт руководитель. Но в коучинге я не консультирую. Я помогаю вам по-новому посмотреть на ситуацию, на свою роль в ней и на свои возможности.</p>
+        <p>И ещё я любящая и любимая супруга и мама двоих детей, Роберта и Миры.</p>
+        <p>Уже 11 лет я дисциплинированно практикую йогу, а год назад начала заниматься боксом.</p>
+        <p>Для меня в жизни очень важно заниматься тем, что мне интересно и что в итоге создаёт что-то большее. Верю, что так я хоть немного, но влияю на будущее, в котором будут жить мои дети, внуки и те, кто придёт после них :)</p>
+        <p class="sign" aria-label="Подпись: Наргиз">Наргиз</p>
+        <img class="family" src="img/family.jpg" alt="Наргиз с детьми, Робертом и Мирой" width="667" height="1000" loading="lazy">
+        <ul class="facts">
+          <li>ACC ICF</li>
+          <li>ECPC</li>
+          <li>400+ часов практики</li>
+          <li>FCCA</li>
+          <li>10+ лет в аудите: EY, Grant Thornton</li>
+          <li>7 лет в своём бизнесе</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="approach">
+    <div class="wrap approach">
+      <div class="prose">
+        <p class="hand">мой подход</p>
+        <h2>Я не даю готовых ответов. Я помогаю найти свои</h2>
+        <p>У человека уже есть опыт, знания и силы, на которые можно опереться. Иногда привычный способ думать мешает их увидеть и использовать по-новому.</p>
+        <p>В работе мы смотрим не только на саму ситуацию, но и на то, как вы её воспринимаете:</p>
+        <ul class="checks">
+          <li>какие предположения лежат в основе ваших решений;</li>
+          <li>что вы считаете возможным, а что заранее исключаете;</li>
+          <li>какие связи и закономерности пока остаются незамеченными;</li>
+          <li>как ваша роль, убеждения и привычные реакции влияют на происходящее;</li>
+          <li>какие новые варианты действий появляются.</li>
+        </ul>
+        <p>Я не толкую вашу жизнь за вас и не навязываю своё решение. Мы вместе спокойно и внимательно исследуем ситуацию.</p>
+        <p class="quote">Вы лучше всех знаете свою жизнь и свой бизнес. Я задаю вопросы, которые помогают увидеть в них больше.</p>
+      </div>
+      <img src="img/hands.jpg" alt="Руки, сцепленные в объятии" width="933" height="1400" loading="lazy">
+    </div>
+  </section>
+
+  <section id="strengths">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="hand">на что можно опереться</p>
+        <h2>Как я работаю</h2>
+      </div>
+      <div class="strengths">
+        <div><h3>Системное мышление</h3><p>Смотрим на вашу жизнь целиком: работа и бизнес, команда, семья и близкие, здоровье, интересы и вы сами.</p></div>
+        <div><h3>Сложные вопросы</h3><p>Остаюсь рядом с неопределённостью и не тороплюсь с простыми ответами там, где ситуация требует глубины.</p></div>
+        <div><h3>Структура и ясность</h3><p>Помогаю прояснить запрос, отделить факты от интерпретаций и заметить, что на самом деле требует внимания.</p></div>
+        <div><h3>Уважение к вашему выбору</h3><p>Не решаю за вас, не оцениваю и не исправляю. Решение остаётся вашим.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="topics">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="hand">с чем приходят</p>
+        <h2>Когда стоит обратиться к коучу</h2>
+      </div>
+      <ul class="topics">
+        <li>Вы стоите перед важным решением и хотите рассмотреть ситуацию шире.</li>
+        <li>Бизнес растёт, а привычные способы управления перестают работать.</li>
+        <li>На вас большая ответственность, и вы хотите понять свою роль в происходящем.</li>
+        <li>В команде повторяются ситуации, причину которых не удаётся увидеть.</li>
+        <li>Вы переходите в новую роль, меняете масштаб или профессию.</li>
+        <li>Цель есть, но привычный путь к ней больше не даёт результата.</li>
+        <li>Хотите разобраться в своих приоритетах и в том, как вы принимаете решения.</li>
+        <li>Хочется понять, как совместить работу, семью и то, что важно лично вам.</li>
+        <li>Пропал интерес к тому, что вы делаете, и хочется понять, куда двигаться дальше.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="process">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="hand">как проходит работа</p>
+        <h2>Одна сессия</h2>
+      </div>
+      <ol class="steps">
+        <li><b>Проясняем запрос</b><p>Определяем, что важно исследовать и какой результат будет для вас ценным.</p></li>
+        <li><b>Исследуем ситуацию</b><p>Смотрим на неё с разных сторон, замечаем предположения, закономерности и новые возможности.</p></li>
+        <li><b>Находим осознания и выбор</b><p>Вы определяете, что стало яснее и какие решения или шаги выбираете.</p></li>
+        <li><b>Завершаем</b><p>Фиксируем главные выводы и следующие шаги, если они вам нужны.</p></li>
+      </ol>
+      <div class="rhythm">
+        <h3>Сколько длится работа</h3>
+        <p>Обычно от одного до трёх месяцев, в зависимости от запроса. В первый месяц встречаемся раз в неделю, дальше раз в две недели.</p>
+        <p class="note">Разовая сессия длится 1,5–2 часа, сессии в пакетах по 1–1,5 часа. Можно онлайн или офлайн.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="prices">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="hand">стоимость</p>
+        <h2>Форматы</h2>
+      </div>
+      <div class="prices">
+        <div class="price free"><p class="eyebrow" style="color:inherit">Знакомство</p><p class="sum">Бесплатно</p><p class="per">Установочная встреча 20–30 минут</p></div>
+        <div class="price"><p class="eyebrow">Разовая сессия</p><p class="sum">50 000 ₸</p><p class="per">1,5–2 часа</p></div>
+        <div class="price"><p class="eyebrow">5 сессий</p><p class="sum">200 000 ₸</p><p class="per">Сессии по 1–1,5 часа<br>40 000 ₸ за сессию</p></div>
+        <div class="price"><p class="eyebrow">10 сессий</p><p class="sum">350 000 ₸</p><p class="per">Сессии по 1–1,5 часа<br>35 000 ₸ за сессию</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="wrap final">
+      <div class="final-text">
+        <p class="hand coral">буду рада знакомству</p>
+        <h2>Давайте обсудим ваш запрос</h2>
+        <p class="lead">На первой встрече мы познакомимся, обозначим тему, с которой вы хотите работать, и поймём, подходит ли вам такой формат.</p>
+        <div class="hero-cta">
+          <a class="btn" href="https://wa.me/77012278816?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%2C%20%D0%9D%D0%B0%D1%80%D0%B3%D0%B8%D0%B7!%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B7%D0%B0%D0%BF%D0%B8%D1%81%D0%B0%D1%82%D1%8C%D1%81%D1%8F%20%D0%BD%D0%B0%20%D1%83%D1%81%D1%82%D0%B0%D0%BD%D0%BE%D0%B2%D0%BE%D1%87%D0%BD%D1%83%D1%8E%20%D0%B2%D1%81%D1%82%D1%80%D0%B5%D1%87%D1%83." target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.4.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg>
+            Записаться на встречу
+          </a>
+          <p class="phone">WhatsApp: +7 701 227 88 16</p>
+        </div>
+      </div>
+      <img src="img/contact.jpg" alt="Наргиз Токушева улыбается" width="933" height="1400" loading="lazy">
+    </div>
+  </section>
+</main>
+
+<footer class="wrap">Наргиз Токушева · коуч ACC ICF · 2026</footer>
+
+</body>
+</html>
