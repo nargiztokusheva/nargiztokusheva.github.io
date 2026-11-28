@@ -214,6 +214,15 @@ h2 { letter-spacing: -0.02em; }
 .dark .values-chips li { background: rgba(255,255,255,.1); color: #fff; }
 .dark + section { border-top: 0; }
 .float-wa { background: var(--coral); color: #fff; }
+/* Суперсилы: партнёрство и структурность */
+.powers { background: var(--olive); color: var(--olive-ink); border-radius: 14px; padding: 22px 20px; display: grid; gap: 14px; box-shadow: var(--shadow); }
+.powers-title { font-size: 20px; font-weight: 600; line-height: 1.3; color: #fff; }
+.powers-label { font-family: var(--hand); font-weight: 700; font-size: 26px; line-height: 1; color: #EBC08F; transform: rotate(-2deg); justify-self: start; margin-bottom: -4px; }
+.powers-grid { display: grid; gap: 10px; }
+.powers-grid div { background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.14); border-radius: 10px; padding: 14px 16px; display: grid; gap: 2px; }
+.powers-grid b { font-weight: 600; color: #fff; font-size: 17px; }
+.powers-grid p { color: var(--mist); font-size: 15px; }
+@media (min-width: 560px) { .powers-grid { grid-template-columns: 1fr 1fr; } }
 </style>
 </head>
 <body>
@@ -274,6 +283,14 @@ h2 { letter-spacing: -0.02em; }
       <div class="about-text">
         <p class="hand">давайте знакомиться</p>
         <h2>Я Наргиз, коуч для руководителей и предпринимателей</h2>
+        <div class="powers">
+          <p class="powers-title">Мне нравится быть партнёром по успеху</p>
+          <p class="powers-label">Мои суперсилы</p>
+          <div class="powers-grid">
+            <div><b>Партнёрство</b><p>Я на вашей стороне и иду рядом, пока вы движетесь к своему результату.</p></div>
+            <div><b>Структурность</b><p>Помогаю разложить сложное по полочкам, чтобы стало видно, с чего начать.</p></div>
+          </div>
+        </div>
         <ol class="path">
           <li><p class="when">10+ лет</p><b>Аудит и финансы</b><p>EY и Grant Thornton, квалификация FCCA, аудиторская лицензия РК</p></li>
           <li><p class="when">7 лет</p><b>Свой бизнес</b><p>Команды, финансовое планирование, процессы и стратегия</p></li>
